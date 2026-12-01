@@ -12,6 +12,8 @@
 **WorkVibe** is a production-ready full-stack job portal web application built with **Java 21**, **Spring Boot 3**, **MySQL 8**, **React.js**, and an **AI Candidate Recommendation Engine**.
 
 - **Developer:** Pratik Raut
+- 🌐 **Live Web Application:** [https://workvibe-alpha.vercel.app](https://workvibe-alpha.vercel.app)
+- ⚙️ **Live Backend REST API:** [https://jobhub-backend-production-3e294556.up.railway.app](https://jobhub-backend-production-3e294556.up.railway.app)
 - 🐙 **GitHub Repository:** [https://github.com/AlwaysPratik/jobhub](https://github.com/AlwaysPratik/jobhub)
 
 Everything in this project connects dynamically to real MySQL database entities via Spring Boot REST APIs — with **zero hardcoded fake jobs, zero fake numbers, and zero fake companies**.
@@ -165,8 +167,8 @@ npm run dev
 ---
 
 ## 🚀 Deployment
-- **Frontend:** Vercel
-- **Backend API:** Railway
+- **Frontend App (Vercel):** [https://workvibe-alpha.vercel.app](https://workvibe-alpha.vercel.app)
+- **Backend API (Railway):** [https://jobhub-backend-production-3e294556.up.railway.app](https://jobhub-backend-production-3e294556.up.railway.app)
 - **Database:** Railway MySQL
 
 ---
