@@ -7,16 +7,16 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-container">
         <div>
-          <div className="logo" style={{ color: '#ffffff', marginBottom: '1rem' }}>
+          <div className="logo footer-brand">
             <Briefcase size={24} /> Work<span>Vibe</span>
           </div>
-          <p style={{ fontSize: '0.9rem', color: '#94a3b8', lineHeight: 1.6 }}>
+          <p className="footer-description">
             Connecting talented people with meaningful opportunities.
           </p>
         </div>
 
         <div>
-          <h4 style={{ color: '#ffffff', marginBottom: '1rem', fontWeight: 800 }}>Platform</h4>
+          <h4>Platform</h4>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.9rem' }}>
             <li><Link to="/jobs">Jobs</Link></li>
             <li><Link to="/jobs">Companies</Link></li>
@@ -25,7 +25,7 @@ const Footer = () => {
         </div>
 
         <div>
-          <h4 style={{ color: '#ffffff', marginBottom: '1rem', fontWeight: 800 }}>For Candidates</h4>
+          <h4>For Candidates</h4>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.9rem' }}>
             <li><Link to="/jobs">Find Jobs</Link></li>
             <li><Link to="/saved-jobs">Saved Jobs</Link></li>
@@ -34,7 +34,7 @@ const Footer = () => {
         </div>
 
         <div>
-          <h4 style={{ color: '#ffffff', marginBottom: '1rem', fontWeight: 800 }}>For Recruiters</h4>
+          <h4>For Recruiters</h4>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.9rem' }}>
             <li><Link to="/post-job">Post a Job</Link></li>
             <li><Link to="/recruiter-dashboard">Recruiter Dashboard</Link></li>
@@ -42,7 +42,7 @@ const Footer = () => {
         </div>
 
         <div>
-          <h4 style={{ color: '#ffffff', marginBottom: '1rem', fontWeight: 800 }}>Support</h4>
+          <h4>Support</h4>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.9rem' }}>
             <li><a href="#contact" onClick={(e) => { e.preventDefault(); alert("WorkVibe Support: support@workvibe.com"); }}>Contact</a></li>
             <li><a href="#privacy" onClick={(e) => { e.preventDefault(); alert("WorkVibe Privacy Policy: All user data is secured with BCrypt and JWT encryption."); }}>Privacy Policy</a></li>

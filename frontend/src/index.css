@@ -134,10 +134,43 @@ body {
 
 /* Footer */
 .footer {
-  background: var(--secondary);
-  color: #94a3b8;
+  --footer-bg: #193429;
+  --footer-text: #d5e2d9;
+  --footer-heading: #fff;
+  --footer-accent: #b9edc8;
+  background: var(--footer-bg);
+  color: var(--footer-text);
   padding: 3rem 1.5rem 1.5rem;
   margin-top: auto;
+}
+
+.footer .footer-brand,
+.footer h4 {
+  color: var(--footer-heading);
+  margin-bottom: 1rem;
+}
+
+.footer .footer-brand span {
+  color: var(--footer-accent);
+}
+
+.footer-description {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer a {
+  color: var(--footer-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer a:visited { color: var(--footer-text); }
+.footer a:hover { color: var(--footer-heading); }
+
+.footer a:focus-visible {
+  outline: 2px solid var(--footer-accent);
+  outline-offset: 3px;
 }
 
 .footer-container {
@@ -153,7 +186,7 @@ body {
   max-width: 1280px;
   margin: 0 auto;
   padding-top: 1.5rem;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid #6d897b;
   text-align: center;
   font-size: 0.85rem;
 }
