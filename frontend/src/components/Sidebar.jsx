@@ -13,7 +13,7 @@ const Sidebar = () => {
     <aside className="sidebar">
       <div className="sidebar-header">
         <div className="sidebar-brand">
-          <div style={{ padding: '0.4rem', background: 'linear-gradient(135deg, #0d9488, #0284c7)', borderRadius: '8px', display: 'flex', alignItems: 'center' }}>
+          <div style={{ padding: '0.4rem', background: 'var(--primary)', borderRadius: '8px', display: 'flex', alignItems: 'center' }}>
             <Briefcase size={20} color="#ffffff" />
           </div>
           Work<span>Vibe</span>

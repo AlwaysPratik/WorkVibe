@@ -13,7 +13,7 @@ const SecuritySection = () => {
 
   return (
     <section style={{ marginBottom: '4rem' }}>
-      <div className="card" style={{ padding: '2.5rem', borderRadius: '24px', background: 'linear-gradient(135deg, #042f2e 0%, #0f172a 100%)', color: '#ffffff' }}>
+      <div className="card" style={{ padding: '2.5rem', borderRadius: '24px', background: 'var(--secondary)', color: '#ffffff' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem', color: '#38bdf8' }}>
           <ShieldCheck size={28} />
           <h2 style={{ fontSize: '1.85rem', fontWeight: 900, color: '#ffffff' }}>Security & Data Privacy</h2>

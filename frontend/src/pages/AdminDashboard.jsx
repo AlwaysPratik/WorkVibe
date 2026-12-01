@@ -74,7 +74,7 @@ const AdminDashboard = () => {
               { month: 'May', val: '95%' }
             ].map((item, idx) => (
               <div key={idx} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', height: '100%', justifyContent: 'flex-end' }}>
-                <div style={{ width: '100%', height: item.val, background: 'linear-gradient(180deg, #0d9488 0%, #67e8f9 100%)', borderRadius: '6px 6px 0 0' }}></div>
+                <div style={{ width: '100%', height: item.val, background: 'var(--primary)', borderRadius: '6px 6px 0 0' }}></div>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{item.month}</span>
               </div>
             ))}

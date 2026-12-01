@@ -19,7 +19,7 @@ const RecruiterCTA = () => {
 
   return (
     <section style={{
-      background: 'linear-gradient(135deg, #134e4a 0%, #0f172a 100%)',
+      background: 'var(--secondary)',
       color: '#ffffff',
       padding: '3.5rem 2.5rem',
       borderRadius: '24px',

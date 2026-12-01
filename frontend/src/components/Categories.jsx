@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { jobService } from '../services/api';
 import { Code, Server, Database, TrendingUp, Briefcase } from 'lucide-react';
 
@@ -13,7 +13,6 @@ const DEFAULT_CATEGORIES = [
 
 const Categories = () => {
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
-  const navigate = useNavigate();
 
   const iconMap = {
     'Software engineering': Code,
@@ -26,20 +25,6 @@ const Categories = () => {
     'React & Frontend Development': TrendingUp,
     'Sales & marketing': TrendingUp,
     'Product & project management': Briefcase,
-  };
-
-  const colorMap = {
-    'Software engineering': { color: '#0d9488', bg: '#f0fdfa' },
-    'Software Engineering': { color: '#0d9488', bg: '#f0fdfa' },
-    'Data & AI': { color: '#0284c7', bg: '#e0f2fe' },
-    'Data & Database Science': { color: '#0284c7', bg: '#e0f2fe' },
-    'Cloud, DevOps & security': { color: '#0f766e', bg: '#ccfbf1' },
-    'DevOps & Cloud': { color: '#0f766e', bg: '#ccfbf1' },
-    'Sales & marketing': { color: '#d97706', bg: '#fffbeb' },
-    'Product & project management': { color: '#0369a1', bg: '#e0f2fe' },
-    'Customer success & operations': { color: '#059669', bg: '#ecfdf5' },
-    'Finance & accounting': { color: '#475569', bg: '#f1f5f9' },
-    'Hardware & core engineering': { color: '#0d9488', bg: '#f0fdfa' }
   };
 
   useEffect(() => {
@@ -61,8 +46,7 @@ const Categories = () => {
     <section style={{ marginBottom: '4rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.75rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>Popular Categories</h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>Browse active jobs by specialized technical domain</p>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>Browse by field</h2>
         </div>
       </div>
 
@@ -74,26 +58,11 @@ const Categories = () => {
         <div className="grid-4">
           {categories.map((cat, idx) => {
             const IconComponent = iconMap[cat.name] || Code;
-            const style = colorMap[cat.name] || { color: '#0d9488', bg: '#f0fdfa' };
 
             return (
-              <div
-                key={idx}
-                className="card"
-                style={{
-                  cursor: 'pointer',
-                  padding: '1.5rem',
-                  borderRadius: '16px',
-                  border: '1px solid var(--border)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '1.25rem',
-                  transition: 'all 0.2s ease'
-                }}
-                onClick={() => navigate(`/jobs?domain=${encodeURIComponent(cat.name)}`)}
-              >
-                <div style={{ width: '48px', height: '48px', background: style.bg, color: style.color, borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <IconComponent size={24} />
+              <Link key={idx} className="category-link" to={`/jobs?domain=${encodeURIComponent(cat.name)}`}>
+                <div className="category-icon">
+                  <IconComponent size={20} aria-hidden="true" />
                 </div>
                 <div>
                   <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.2rem' }}>{cat.name}</h3>
@@ -101,7 +70,7 @@ const Categories = () => {
                     {cat.count} {cat.count === 1 ? 'Job' : 'Jobs'}
                   </span>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>

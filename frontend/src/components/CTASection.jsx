@@ -5,7 +5,7 @@ import { ArrowRight, UserPlus } from 'lucide-react';
 const CTASection = () => {
   return (
     <section style={{
-      background: 'linear-gradient(135deg, #042f2e 0%, #0f172a 55%, #164e63 100%)',
+      background: 'var(--secondary)',
       color: '#ffffff',
       padding: '4rem 2.5rem',
       borderRadius: '24px',

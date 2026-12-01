@@ -1,3 +1,4 @@
+import JobSearchForm from '../components/JobSearchForm';
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { jobService, savedJobService } from '../services/api';
@@ -8,7 +9,7 @@ import SortDropdown from '../components/SortDropdown';
 import Pagination from '../components/Pagination';
 import LoadingSkeleton from '../components/LoadingSkeleton';
 import EmptyState from '../components/EmptyState';
-import { Search, MapPin, Filter, X } from 'lucide-react';
+import { Filter } from 'lucide-react';
 
 const Jobs = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -116,66 +117,22 @@ const Jobs = () => {
   return (
     <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
       
-      {/* 1. Hero Search Section */}
-      <div style={{
-        background: 'linear-gradient(135deg, #042f2e 0%, #0f172a 55%, #164e63 100%)',
-        color: '#ffffff',
-        padding: '3rem 1.5rem 3.5rem',
-        borderRadius: '20px',
-        marginBottom: '2rem',
-        textAlign: 'center'
-      }}>
-        <h1 style={{ fontSize: '2.25rem', fontWeight: 900, marginBottom: '0.75rem', color: '#ffffff' }}>
-          Find your next opportunity
-        </h1>
-        <p style={{ color: '#cbd5e1', fontSize: '1rem', maxWidth: '650px', margin: '0 auto 2rem' }}>
-          Search thousands of opportunities and discover jobs that match your skills and career goals.
-        </p>
-
-        {/* Real Backend Search Bar */}
-        <form onSubmit={handleSearchSubmit} className="search-bar-form" style={{
-          maxWidth: '850px',
-          margin: '0 auto',
-          background: '#ffffff',
-          padding: '0.75rem',
-          borderRadius: '16px',
-          boxShadow: '0 15px 35px rgba(0,0,0,0.3)',
-          display: 'flex',
-          gap: '0.75rem',
-          alignItems: 'center',
-          flexWrap: 'wrap'
-        }}>
-          <div style={{ flex: '1 1 220px', position: 'relative', display: 'flex', alignItems: 'center' }}>
-            <Search size={18} color="#94a3b8" style={{ position: 'absolute', left: '12px' }} />
-            <input
-              type="text"
-              placeholder="Job title, skill or keyword..."
-              value={filters.keyword}
-              onChange={(e) => setFilters({ ...filters, keyword: e.target.value })}
-              style={{ width: '100%', padding: '0.75rem 0.75rem 0.75rem 2.4rem', border: 'none', background: 'transparent', color: '#0f172a', fontSize: '0.95rem', outline: 'none' }}
-            />
-          </div>
-
-          <div className="search-bar-location" style={{ flex: '1 1 180px', position: 'relative', display: 'flex', alignItems: 'center', borderLeft: '1px solid #e2e8f0', paddingLeft: '0.5rem' }}>
-            <MapPin size={18} color="#94a3b8" style={{ position: 'absolute', left: '12px' }} />
-            <input
-              type="text"
-              placeholder="Location..."
-              value={filters.location}
-              onChange={(e) => setFilters({ ...filters, location: e.target.value })}
-              style={{ width: '100%', padding: '0.75rem 0.75rem 0.75rem 2.4rem', border: 'none', background: 'transparent', color: '#0f172a', fontSize: '0.95rem', outline: 'none' }}
-            />
-          </div>
-
-          <button type="submit" className="btn btn-primary" style={{ padding: '0.8rem 1.75rem', fontSize: '0.95rem', fontWeight: 800, borderRadius: '12px', flexShrink: 0 }}>
-            Search Jobs
-          </button>
-        </form>
-      </div>
+      <section className="jobs-masthead">
+        <h1>Browse jobs</h1>
+        <JobSearchForm
+          keyword={filters.keyword}
+          location={filters.location}
+          onKeywordChange={keyword => handleFilterChange({ keyword, page: 0 })}
+          onLocationChange={location => handleFilterChange({ location, page: 0 })}
+          onSubmit={handleSearchSubmit}
+        />
+      </section>
 
       {/* Mobile Filter Toggle Button */}
       <div className="mobile-filter-btn-container" style={{ marginBottom: '1.5rem', display: 'none' }}>
         <button
+          aria-expanded={showMobileFilters}
+          aria-controls="job-filters"
           onClick={() => setShowMobileFilters(!showMobileFilters)}
           className="btn btn-outline"
           style={{ width: '100%', justifyContent: 'center', gap: '0.5rem', fontWeight: 700, padding: '0.75rem' }}
@@ -189,7 +146,7 @@ const Jobs = () => {
       <div className="jobs-layout-grid">
         
         {/* Left Filter Sidebar */}
-        <div className={`filters-sidebar ${showMobileFilters ? 'mobile-visible' : ''}`}>
+        <div id="job-filters" className={`filters-sidebar ${showMobileFilters ? 'mobile-visible' : ''}`}>
           <JobFilters
             filters={filters}
             onFilterChange={(newVals) => {
@@ -236,7 +193,7 @@ const Jobs = () => {
             <EmptyState onClearFilters={handleClearFilters} />
           ) : (
             <div>
-              <div className="grid-2">
+              <div className="job-listings">
                 {jobs.map(job => (
                   <JobCard key={job.id} job={job} isSavedInitial={savedJobIds.has(job.id)} />
                 ))}

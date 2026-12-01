@@ -91,7 +91,7 @@ const CandidateDashboard = () => {
       
       {/* 1. Header Banner */}
       <div style={{ 
-        background: 'linear-gradient(135deg, #042f2e 0%, #0f172a 55%, #164e63 100%)', 
+        background: 'var(--secondary)',
         color: '#ffffff', 
         padding: '2rem 2.5rem', 
         borderRadius: 'var(--radius-lg)', 
@@ -111,7 +111,7 @@ const CandidateDashboard = () => {
               width: '64px', 
               height: '64px', 
               borderRadius: '50%', 
-              background: 'linear-gradient(135deg, #0d9488, #0284c7)', 
+              background: 'var(--primary)',
               color: '#ffffff', 
               display: 'flex', 
               alignItems: 'center', 
@@ -359,7 +359,7 @@ const CandidateDashboard = () => {
             </div>
 
             <div style={{ width: '100%', height: '8px', background: 'var(--border)', borderRadius: '4px', overflow: 'hidden', marginBottom: '1rem' }}>
-              <div style={{ width: `${profilePercentage}%`, height: '100%', background: profilePercentage === 100 ? '#059669' : 'linear-gradient(90deg, #0d9488, #10b981)', transition: 'width 0.3s ease' }}></div>
+              <div style={{ width: `${profilePercentage}%`, height: '100%', background: profilePercentage === 100 ? '#059669' : 'var(--primary)', transition: 'width 0.3s ease' }}></div>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.85rem' }}>

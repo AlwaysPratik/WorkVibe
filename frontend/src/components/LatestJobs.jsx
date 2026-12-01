@@ -46,18 +46,17 @@ const LatestJobs = () => {
     <section style={{ marginBottom: '4rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.75rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <span className="badge badge-jobtype" style={{ marginBottom: '0.3rem' }}>REAL-TIME POSITIONS</span>
-          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a' }}>Latest Jobs</h2>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a' }}>Latest jobs</h2>
         </div>
         <Link to="/jobs" className="btn btn-outline btn-sm" style={{ gap: '0.4rem', fontWeight: 700 }}>
-          View All Jobs <ArrowRight size={16} />
+          Browse all jobs <ArrowRight size={16} />
         </Link>
       </div>
 
       {loading && latestJobs.length === 0 ? (
         <div className="grid-3">
           {[1, 2, 3].map(i => (
-            <div key={i} className="card" style={{ padding: '1.5rem', borderRadius: '16px', minHeight: '180px', background: '#f8fafc', animation: 'pulse 1.5s infinite' }}>
+            <div key={i} className="card" style={{ padding: '1.5rem', borderRadius: '16px', minHeight: '180px', background: '#f8fafc' }}>
               <div style={{ width: '40%', height: '20px', background: '#e2e8f0', borderRadius: '6px', marginBottom: '1rem' }}></div>
               <div style={{ width: '70%', height: '16px', background: '#cbd5e1', borderRadius: '6px', marginBottom: '0.75rem' }}></div>
               <div style={{ width: '50%', height: '14px', background: '#e2e8f0', borderRadius: '6px' }}></div>

@@ -155,7 +155,7 @@ const Profile = () => {
     <div style={{ maxWidth: '900px', margin: '1.5rem auto' }}>
       
       {/* 1. Role-Tailored Header Profile Banner */}
-      <div className="card" style={{ padding: '2rem', marginBottom: '2rem', background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)', borderTop: `5px solid ${isCandidate ? 'var(--primary)' : '#0284c7'}` }}>
+      <div className="card" style={{ padding: '2rem', marginBottom: '2rem', background: 'var(--card-bg)', borderTop: `5px solid ${isCandidate ? 'var(--primary)' : '#0284c7'}` }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1.5rem', flexWrap: 'wrap', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
             <div style={{ position: 'relative' }}>
@@ -166,7 +166,7 @@ const Profile = () => {
                   style={{ width: '96px', height: '96px', borderRadius: '50%', objectFit: 'cover', border: `3px solid ${isCandidate ? 'var(--primary)' : '#0284c7'}`, boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
                 />
               ) : (
-                <div style={{ width: '96px', height: '96px', borderRadius: '50%', background: isCandidate ? 'linear-gradient(135deg, #0d9488, #0284c7)' : 'linear-gradient(135deg, #0891b2, #10b981)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem', fontWeight: 800 }}>
+                <div style={{ width: '96px', height: '96px', borderRadius: '50%', background: isCandidate ? 'var(--primary)' : 'var(--primary)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem', fontWeight: 800 }}>
                   {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
                 </div>
               )}
@@ -233,7 +233,7 @@ const Profile = () => {
             </span>
           </div>
           <div style={{ width: '100%', height: '8px', background: '#e2e8f0', borderRadius: '4px', overflow: 'hidden' }}>
-            <div style={{ width: `${profilePercentage}%`, height: '100%', background: profilePercentage === 100 ? '#059669' : 'linear-gradient(90deg, #0d9488, #0284c7)', transition: 'width 0.3s ease' }}></div>
+            <div style={{ width: `${profilePercentage}%`, height: '100%', background: profilePercentage === 100 ? '#059669' : 'var(--primary)', transition: 'width 0.3s ease' }}></div>
           </div>
         </div>
 

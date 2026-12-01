@@ -67,12 +67,12 @@ const JobCard = ({ job, isSavedInitial = false, onSaveToggle }) => {
   const companyInitial = (job.companyName || 'C').charAt(0).toUpperCase();
 
   return (
-    <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', border: '1px solid var(--border)', transition: 'transform 0.2s ease, box-shadow 0.2s ease' }}>
+    <article className="card job-listing">
       <div>
         {/* Header: Company Logo/Initial & Job Title */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem', gap: '0.75rem' }}>
           <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'center' }}>
-            <div style={{ width: '44px', height: '44px', background: 'linear-gradient(135deg, #0d9488, #0284c7)', color: '#ffffff', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '1.2rem', flexShrink: 0 }}>
+            <div className="listing-initial" aria-hidden="true">
               {companyInitial}
             </div>
             <div>
@@ -90,7 +90,9 @@ const JobCard = ({ job, isSavedInitial = false, onSaveToggle }) => {
             onClick={handleSaveToggle}
             disabled={saving}
             style={{ background: 'none', border: 'none', cursor: 'pointer', color: saved ? '#e11d48' : '#94a3b8', padding: '0.25rem', transition: 'color 0.2s ease' }}
-            title={saved ? 'Remove from Saved Jobs' : 'Save Job'}
+            type="button"
+            aria-pressed={saved}
+            aria-label={saved ? 'Remove from Saved Jobs' : 'Save Job'}
           >
             <Heart size={20} fill={saved ? '#e11d48' : 'none'} />
           </button>
@@ -105,7 +107,7 @@ const JobCard = ({ job, isSavedInitial = false, onSaveToggle }) => {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <Briefcase size={15} color="var(--primary)" />
-            <span className="badge badge-jobtype">{job.jobType ? job.jobType.replace('_', ' ') : 'FULL TIME'}</span>
+            <span className="badge badge-jobtype">{job.jobType ? job.jobType.toLowerCase().replaceAll('_', ' ') : 'Full time'}</span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
@@ -138,7 +140,7 @@ const JobCard = ({ job, isSavedInitial = false, onSaveToggle }) => {
       </div>
 
       {/* Footer: Posted time & View/Apply buttons */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.85rem', borderTop: '1px solid var(--border)', marginTop: '0.5rem', gap: '0.5rem' }}>
+      <div className="listing-footer">
         <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
           <Clock size={13} /> {timeAgo(job.createdAt)}
         </span>
@@ -156,11 +158,11 @@ const JobCard = ({ job, isSavedInitial = false, onSaveToggle }) => {
             </a>
           )}
           <Link to={`/jobs/${job.id}`} className="btn btn-primary btn-sm" style={{ fontWeight: 700, padding: '0.45rem 1rem' }}>
-            View Job
+            View details
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
