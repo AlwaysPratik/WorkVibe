@@ -1,4 +1,4 @@
-# 💼 JobHub — Full-Stack Job Portal & AI Candidate Recommendation System
+# 💼 WorkVibe — Full-Stack Job Portal & AI Candidate Recommendation System
 
 ![Java](https://img.shields.io/badge/Java-21-orange.svg)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen.svg)
@@ -9,7 +9,7 @@
 ![Vite](https://img.shields.io/badge/Vite-6.x-yellow.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-**JobHub** is a production-ready full-stack job portal web application built with **Java 21**, **Spring Boot 3**, **MySQL 8**, **React.js**, and an **AI Candidate Recommendation Engine**.
+**WorkVibe** is a production-ready full-stack job portal web application built with **Java 21**, **Spring Boot 3**, **MySQL 8**, **React.js**, and an **AI Candidate Recommendation Engine**.
 
 - **Developer:** Pratik Raut
 - 🐙 **GitHub Repository:** [https://github.com/AlwaysPratik/jobhub](https://github.com/AlwaysPratik/jobhub)
@@ -20,7 +20,7 @@ Everything in this project connects dynamically to real MySQL database entities 
 
 ## 📄 Project Overview
 
-> **JobHub — Full-Stack Job Portal & AI Candidate Recommendation System**  
+> **WorkVibe — Full-Stack Job Portal & AI Candidate Recommendation System**  
 > **GitHub:** [github.com/AlwaysPratik/jobhub](https://github.com/AlwaysPratik/jobhub)  
 > **Tech Stack:** Java 21, Spring Boot 3, Spring Security (JWT), MySQL 8, React 18, Vite, Axios, REST APIs  
 > **AI & Data Science Tech:** Natural Language Processing (NLP) Skill Tokenization, Jaccard Similarity Algorithm, Multi-Factor Weighted Scoring Engine  

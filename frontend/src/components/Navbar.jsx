@@ -20,7 +20,7 @@ const Navbar = () => {
       <div className="navbar-container">
         <Link to="/" className="navbar-brand">
           <Briefcase color="var(--primary)" size={24} />
-          Job <span>Hub</span>
+          Work<span>Vibe</span>
         </Link>
 
         {/* Mobile Hamburger Toggle Button */}

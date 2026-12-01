@@ -72,7 +72,7 @@ export const clearApiCache = () => {
 // Request Interceptor: Attach JWT Bearer Token
 API.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('jobhub_token');
+    const token = localStorage.getItem('workvibe_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -101,8 +101,8 @@ API.interceptors.response.use(
 
     if (error.response && error.response.status === 401) {
       // Token expired or invalid
-      localStorage.removeItem('jobhub_token');
-      localStorage.removeItem('jobhub_user');
+      localStorage.removeItem('workvibe_token');
+      localStorage.removeItem('workvibe_user');
       clearApiCache();
     }
     return Promise.reject(error);

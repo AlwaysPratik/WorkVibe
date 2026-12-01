@@ -48,7 +48,7 @@ const AboutHero = () => {
         margin: '0 auto 2.5rem',
         lineHeight: 1.6
       }}>
-        JobHub is a modern job discovery and recruitment platform designed to make finding the right opportunity and hiring the right talent simpler, smarter and more personalized.
+        WorkVibe is a modern job discovery and recruitment platform designed to make finding the right opportunity and hiring the right talent simpler, smarter and more personalized.
       </p>
 
       <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>

@@ -37,7 +37,7 @@ const AISection = () => {
           </h2>
 
           <p style={{ color: '#cbd5e1', fontSize: '1.05rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-            JobHub uses AI-assisted recommendations to help candidates discover opportunities that align with their skills, experience and career preferences.
+            WorkVibe uses AI-assisted recommendations to help candidates discover opportunities that align with their skills, experience and career preferences.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>

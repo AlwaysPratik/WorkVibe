@@ -26,7 +26,7 @@ const StatsSection = () => {
   return (
     <section style={{ marginBottom: '4rem' }}>
       <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-        <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a' }}>JobHub at a Glance</h2>
+        <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a' }}>WorkVibe at a Glance</h2>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>Real-time statistics fetched directly from our Spring Boot & MySQL database</p>
       </div>
 

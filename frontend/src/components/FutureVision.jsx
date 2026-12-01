@@ -18,7 +18,7 @@ const FutureVision = () => {
         </div>
 
         <h2 style={{ fontSize: '1.85rem', fontWeight: 900, color: '#0f172a', marginBottom: '0.75rem' }}>
-          What's Next for JobHub?
+          What's Next for WorkVibe?
         </h2>
 
         <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginBottom: '1.75rem', lineHeight: 1.6 }}>

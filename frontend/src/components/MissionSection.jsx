@@ -21,7 +21,7 @@ const MissionSection = () => {
           </p>
 
           <p style={{ color: '#334155', fontWeight: 700, fontSize: '1rem', marginBottom: '1.25rem' }}>
-            JobHub aims to simplify recruitment by unifying:
+            WorkVibe aims to simplify recruitment by unifying:
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -50,7 +50,7 @@ const MissionSection = () => {
           </h3>
 
           <p style={{ color: '#334155', lineHeight: 1.6, fontSize: '0.95rem', marginBottom: '1.5rem' }}>
-            By combining full-stack database reliability with AI skill analysis, JobHub ensures candidates find roles they excel in and recruiters hire candidates who succeed.
+            By combining full-stack database reliability with AI skill analysis, WorkVibe ensures candidates find roles they excel in and recruiters hire candidates who succeed.
           </p>
 
           <div style={{ padding: '1rem', background: '#ffffff', borderRadius: '12px', fontSize: '0.85rem', color: 'var(--primary)', fontWeight: 700, border: '1px solid #93c5fd' }}>

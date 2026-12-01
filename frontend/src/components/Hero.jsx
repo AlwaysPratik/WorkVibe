@@ -37,7 +37,7 @@ const Hero = () => {
         marginBottom: '1.5rem',
         border: '1px solid rgba(96, 165, 250, 0.3)'
       }}>
-        WELCOME TO JOBHUB
+        WELCOME TO WORKVIBE
       </div>
 
       <h1 style={{

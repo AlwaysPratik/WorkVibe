@@ -20,7 +20,7 @@ const SecuritySection = () => {
         </div>
 
         <p style={{ color: '#cbd5e1', fontSize: '1rem', lineHeight: 1.6, marginBottom: '2rem', maxWidth: '750px' }}>
-          JobHub prioritizes user security and data privacy. Every API request is authenticated using industry-standard JWT tokens and protected against unauthorized access.
+          WorkVibe prioritizes user security and data privacy. Every API request is authenticated using industry-standard JWT tokens and protected against unauthorized access.
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>

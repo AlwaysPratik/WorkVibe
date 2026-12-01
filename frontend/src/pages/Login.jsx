@@ -46,7 +46,7 @@ const Login = () => {
             <Briefcase size={32} />
           </div>
           <h2 style={{ fontSize: '1.75rem', fontWeight: 800 }}>Welcome Back</h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>Login to access your JobHub account</p>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>Login to access your WorkVibe account</p>
         </div>
 
         {error && (

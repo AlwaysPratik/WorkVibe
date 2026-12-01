@@ -8,16 +8,16 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const storedToken = localStorage.getItem('jobhub_token');
-    const storedUser = localStorage.getItem('jobhub_user');
+    const storedToken = localStorage.getItem('workvibe_token');
+    const storedUser = localStorage.getItem('workvibe_user');
 
     if (storedToken && storedUser) {
       try {
         setToken(storedToken);
         setUser(JSON.parse(storedUser));
       } catch (err) {
-        localStorage.removeItem('jobhub_token');
-        localStorage.removeItem('jobhub_user');
+        localStorage.removeItem('workvibe_token');
+        localStorage.removeItem('workvibe_user');
       }
     }
     setLoading(false);
@@ -26,20 +26,20 @@ export const AuthProvider = ({ children }) => {
   const login = (authToken, userData) => {
     setToken(authToken);
     setUser(userData);
-    localStorage.setItem('jobhub_token', authToken);
-    localStorage.setItem('jobhub_user', JSON.stringify(userData));
+    localStorage.setItem('workvibe_token', authToken);
+    localStorage.setItem('workvibe_user', JSON.stringify(userData));
   };
 
   const logout = () => {
     setToken(null);
     setUser(null);
-    localStorage.removeItem('jobhub_token');
-    localStorage.removeItem('jobhub_user');
+    localStorage.removeItem('workvibe_token');
+    localStorage.removeItem('workvibe_user');
   };
 
   const updateUserState = (updatedUser) => {
     setUser(updatedUser);
-    localStorage.setItem('jobhub_user', JSON.stringify(updatedUser));
+    localStorage.setItem('workvibe_user', JSON.stringify(updatedUser));
   };
 
   const isAuthenticated = !!token && !!user;

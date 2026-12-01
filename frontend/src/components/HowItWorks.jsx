@@ -32,7 +32,7 @@ const HowItWorks = () => {
   return (
     <section style={{ marginBottom: '4rem' }}>
       <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-        <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>How JobHub Works</h2>
+        <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>How WorkVibe Works</h2>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>Simple 3-step process to launch your career or hire tech talent</p>
       </div>
 

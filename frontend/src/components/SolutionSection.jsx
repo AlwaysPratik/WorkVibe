@@ -17,7 +17,7 @@ const SolutionSection = () => {
           OUR INTEGRATED APPROACH
         </span>
         <h2 style={{ fontSize: '2.25rem', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.02em', marginTop: '0.3rem' }}>
-          How JobHub Solves It
+          How WorkVibe Solves It
         </h2>
       </div>
 

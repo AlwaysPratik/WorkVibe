@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Loading = ({ text = "Loading JobHub..." }) => {
+const Loading = ({ text = "Loading WorkVibe..." }) => {
   return (
     <div className="loading-center">
       <div className="spinner"></div>

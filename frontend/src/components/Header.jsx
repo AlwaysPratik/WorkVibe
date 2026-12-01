@@ -15,7 +15,7 @@ const Header = () => {
   return (
     <header className="top-header">
       <div className="header-title">
-        <h2>AI-Powered JobHub</h2>
+        <h2>AI-Powered WorkVibe</h2>
         <p>Intelligent Recruitment & Job Recommendation System</p>
       </div>
 

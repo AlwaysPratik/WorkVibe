@@ -264,7 +264,7 @@ const JobDetails = () => {
               <ShieldCheck size={18} /> Verified Position
             </div>
             <p style={{ fontSize: '0.825rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-              This role has been verified and posted directly by a registered recruiter on JobHub.
+              This role has been verified and posted directly by a registered recruiter on WorkVibe.
             </p>
           </div>
         </div>

@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="footer-container">
         <div>
           <div className="logo" style={{ color: '#ffffff', marginBottom: '1rem' }}>
-            <Briefcase size={24} /> Job<span>Hub</span>
+            <Briefcase size={24} /> Work<span>Vibe</span>
           </div>
           <p style={{ fontSize: '0.9rem', color: '#94a3b8', lineHeight: 1.6 }}>
             Connecting talented people with meaningful opportunities.
@@ -44,15 +44,15 @@ const Footer = () => {
         <div>
           <h4 style={{ color: '#ffffff', marginBottom: '1rem', fontWeight: 800 }}>Support</h4>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.9rem' }}>
-            <li><a href="#contact" onClick={(e) => { e.preventDefault(); alert("JobHub Support: support@jobhub.com"); }}>Contact</a></li>
-            <li><a href="#privacy" onClick={(e) => { e.preventDefault(); alert("JobHub Privacy Policy: All user data is secured with BCrypt and JWT encryption."); }}>Privacy Policy</a></li>
-            <li><a href="#terms" onClick={(e) => { e.preventDefault(); alert("JobHub Terms of Service: Standard software platform terms apply."); }}>Terms</a></li>
+            <li><a href="#contact" onClick={(e) => { e.preventDefault(); alert("WorkVibe Support: support@workvibe.com"); }}>Contact</a></li>
+            <li><a href="#privacy" onClick={(e) => { e.preventDefault(); alert("WorkVibe Privacy Policy: All user data is secured with BCrypt and JWT encryption."); }}>Privacy Policy</a></li>
+            <li><a href="#terms" onClick={(e) => { e.preventDefault(); alert("WorkVibe Terms of Service: Standard software platform terms apply."); }}>Terms</a></li>
           </ul>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} JobHub. All rights reserved. Powered by Spring Boot & React.</p>
+        <p>&copy; {new Date().getFullYear()} WorkVibe. All rights reserved. Powered by Spring Boot & React.</p>
       </div>
     </footer>
   );

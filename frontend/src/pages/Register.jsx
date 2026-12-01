@@ -56,7 +56,7 @@ const Register = () => {
     <div style={{ maxWidth: '650px', margin: '2rem auto' }}>
       <div className="card" style={{ padding: '2.5rem 2rem' }}>
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-          <h2 style={{ fontSize: '1.75rem', fontWeight: 800 }}>Create Your JobHub Account</h2>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 800 }}>Create Your WorkVibe Account</h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>Join thousands of job seekers and employers today</p>
         </div>
 

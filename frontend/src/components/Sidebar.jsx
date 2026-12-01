@@ -16,7 +16,7 @@ const Sidebar = () => {
           <div style={{ padding: '0.4rem', background: 'linear-gradient(135deg, #2563eb, #7c3aed)', borderRadius: '8px', display: 'flex', alignItems: 'center' }}>
             <Briefcase size={20} color="#ffffff" />
           </div>
-          Job<span>Hub</span>
+          Work<span>Vibe</span>
         </div>
       </div>
 
