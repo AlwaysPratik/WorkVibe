@@ -35,6 +35,7 @@ export default function Hero() {
             {domain} <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         ))}
+        <Link to="/jobs?location=Bengaluru&experienceLevel=Fresher">Fresher jobs <ArrowUpRight size={16} aria-hidden="true" /></Link>
         <Link to="/jobs?location=Bengaluru">All Bengaluru jobs <ArrowUpRight size={16} aria-hidden="true" /></Link>
       </nav>
     </section>

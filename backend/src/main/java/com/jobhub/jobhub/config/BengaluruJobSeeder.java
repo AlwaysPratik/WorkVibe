@@ -63,7 +63,8 @@ public class BengaluruJobSeeder implements CommandLineRunner {
                     String[] parts = line.split("\t", -1);
                     if (parts.length >= 4) {
                         String added = parts.length >= 5 ? parts[4] : "";
-                        rows.add(new SeedJobRow(parts[0], parts[1], parts[2], parts[3], added));
+                        boolean fresher = parts.length >= 6 && "Fresher".equals(parts[5].trim());
+                        rows.add(new SeedJobRow(parts[0], parts[1], parts[2], parts[3], added, fresher));
                     }
                 }
             }
@@ -90,16 +91,25 @@ public class BengaluruJobSeeder implements CommandLineRunner {
                 }
             }
 
-            Set<String> existingUrls = new HashSet<>();
+            Map<String, Job> jobsByUrl = new HashMap<>();
             for (Job existing : jobRepository.findAll()) {
                 if (existing.getApplyUrl() != null && !existing.getApplyUrl().isBlank()) {
-                    existingUrls.add(existing.getApplyUrl().trim());
+                    jobsByUrl.put(existing.getApplyUrl().trim(), existing);
                 }
             }
 
             List<Job> toSave = new ArrayList<>();
             for (SeedJobRow row : rows) {
-                if (row.applyUrl() == null || row.applyUrl().isBlank() || existingUrls.contains(row.applyUrl().trim())) {
+                if (row.applyUrl() == null || row.applyUrl().isBlank()) {
+                    continue;
+                }
+
+                Job existing = jobsByUrl.get(row.applyUrl().trim());
+                if (existing != null) {
+                    if (row.fresher() && Objects.equals(existing.getRecruiterId(), curatedRecruiter.getId())
+                            && !"Fresher".equals(existing.getExperienceLevel())) {
+                        existing.setExperienceLevel("Fresher");
+                    }
                     continue;
                 }
 
@@ -124,16 +134,20 @@ public class BengaluruJobSeeder implements CommandLineRunner {
                 job.setApplyUrl(row.applyUrl().trim());
                 job.setLocation("Bengaluru, India");
                 job.setJobType(inferJobType(row.role(), row.domain()));
-                job.setExperienceLevel(inferExperienceLevel(row.role(), row.domain()));
-                double[] salaryRange = inferSalaryRange(job.getExperienceLevel(), job.getJobType());
-                job.setSalaryMin(salaryRange[0]);
-                job.setSalaryMax(salaryRange[1]);
-                job.setSkills(inferSkills(row.role(), row.domain()));
+                job.setExperienceLevel(row.fresher() ? "Fresher" : inferExperienceLevel(row.role(), row.domain()));
+                if (row.fresher()) {
+                    job.setSkills("");
+                } else {
+                    double[] salaryRange = inferSalaryRange(job.getExperienceLevel(), job.getJobType());
+                    job.setSalaryMin(salaryRange[0]);
+                    job.setSalaryMax(salaryRange[1]);
+                    job.setSkills(inferSkills(row.role(), row.domain()));
+                }
                 job.setDescription(buildDescription(row));
                 job.setRecruiterId(curatedRecruiter.getId());
 
                 toSave.add(job);
-                existingUrls.add(row.applyUrl().trim());
+                jobsByUrl.put(row.applyUrl().trim(), job);
             }
 
             if (!toSave.isEmpty()) {
@@ -212,11 +226,11 @@ public class BengaluruJobSeeder implements CommandLineRunner {
         String addedNote = (row.added() != null && !row.added().isBlank()) ? " (Curated on " + row.added() + ")" : "";
         return String.format(
                 "%s is hiring for %s in Bengaluru, India under the %s domain%s.\n\n" +
-                "Use the official Apply link on this page to submit your application directly with %s.",
-                row.company(), row.role(), row.domain(), addedNote, row.company()
+                "Use the Apply link on this page to see the source listing and application details.",
+                row.company(), row.role(), row.domain(), addedNote
         );
     }
 
-    private record SeedJobRow(String company, String role, String domain, String applyUrl, String added) {
+    private record SeedJobRow(String company, String role, String domain, String applyUrl, String added, boolean fresher) {
     }
 }

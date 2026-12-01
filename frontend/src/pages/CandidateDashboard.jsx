@@ -427,7 +427,7 @@ const CandidateDashboard = () => {
           </div>
 
           {/* High Demand Career Skill Suggestions */}
-          <div className="card" style={{ background: 'var(--primary-light)', border: '1px solid #99f6e4' }}>
+          <div className="card" style={{ background: 'var(--primary-light)', border: '1px solid #e8c8b5' }}>
             <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--primary)', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <Zap size={18} /> High-Demand Skills
             </h3>
