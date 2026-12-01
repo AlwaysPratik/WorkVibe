@@ -16,19 +16,28 @@ public class JobSpecification {
             JobType jobType,
             String experienceLevel,
             Double minimumSalary,
-            String skills
+            String skills,
+            String domain
     ) {
         return (root, query, criteriaBuilder) -> {
             List<Predicate> predicates = new ArrayList<>();
 
-            // Search keyword in title, companyName, or description
+            // Search keyword in title, companyName, description, domain, or skills
             if (keyword != null && !keyword.trim().isEmpty()) {
                 String searchPattern = "%" + keyword.trim().toLowerCase() + "%";
                 Predicate titleMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("title")), searchPattern);
                 Predicate companyMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("companyName")), searchPattern);
                 Predicate descMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("description")), searchPattern);
+                Predicate domainMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("domain")), searchPattern);
+                Predicate skillsMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("skills")), searchPattern);
 
-                predicates.add(criteriaBuilder.or(titleMatch, companyMatch, descMatch));
+                predicates.add(criteriaBuilder.or(titleMatch, companyMatch, descMatch, domainMatch, skillsMatch));
+            }
+
+            // Domain filter
+            if (domain != null && !domain.trim().isEmpty()) {
+                String domainPattern = "%" + domain.trim().toLowerCase() + "%";
+                predicates.add(criteriaBuilder.like(criteriaBuilder.lower(root.get("domain")), domainPattern));
             }
 
             // Location filter

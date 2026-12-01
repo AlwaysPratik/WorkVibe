@@ -46,7 +46,7 @@ const AdminDashboard = () => {
             <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>Total Jobs</span>
             <h2 style={{ fontSize: '1.75rem', fontWeight: 800, margin: '0.2rem 0' }}>850</h2>
           </div>
-          <div className="stat-icon-wrapper" style={{ background: '#f3e8ff', color: '#7c3aed' }}>
+          <div className="stat-icon-wrapper" style={{ background: '#f3e8ff', color: '#0284c7' }}>
             <Briefcase size={22} />
           </div>
         </div>
@@ -74,7 +74,7 @@ const AdminDashboard = () => {
               { month: 'May', val: '95%' }
             ].map((item, idx) => (
               <div key={idx} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', height: '100%', justifyContent: 'flex-end' }}>
-                <div style={{ width: '100%', height: item.val, background: 'linear-gradient(180deg, #2563eb 0%, #93c5fd 100%)', borderRadius: '6px 6px 0 0' }}></div>
+                <div style={{ width: '100%', height: item.val, background: 'linear-gradient(180deg, #0d9488 0%, #67e8f9 100%)', borderRadius: '6px 6px 0 0' }}></div>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{item.month}</span>
               </div>
             ))}

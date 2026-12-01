@@ -58,9 +58,9 @@ public class JobService {
 
     // Get Latest Jobs (Most recently created 6 jobs)
     public List<JobResponseDto> getLatestJobs() {
-        return jobRepository.findAll(Sort.by(Sort.Direction.DESC, "createdAt"))
+        return jobRepository.findAll(PageRequest.of(0, 6, Sort.by(Sort.Direction.DESC, "createdAt")))
+                .getContent()
                 .stream()
-                .limit(6)
                 .map(this::mapToResponseDto)
                 .collect(Collectors.toList());
     }
@@ -68,6 +68,26 @@ public class JobService {
     // Get Job Categories with live counts from DB
     public List<Map<String, Object>> getCategories() {
         List<Job> allJobs = jobRepository.findAll();
+        Map<String, Long> domainCounts = new LinkedHashMap<>();
+        for (Job job : allJobs) {
+            if (job.getDomain() != null && !job.getDomain().isBlank()) {
+                domainCounts.put(job.getDomain(), domainCounts.getOrDefault(job.getDomain(), 0L) + 1);
+            }
+        }
+
+        if (!domainCounts.isEmpty()) {
+            return domainCounts.entrySet().stream()
+                    .sorted((a, b) -> Long.compare(b.getValue(), a.getValue()))
+                    .limit(8)
+                    .map(entry -> {
+                        Map<String, Object> item = new HashMap<>();
+                        item.put("name", entry.getKey());
+                        item.put("count", entry.getValue());
+                        return item;
+                    })
+                    .collect(Collectors.toList());
+        }
+
         Map<String, Long> categoryMap = new LinkedHashMap<>();
         categoryMap.put("Software Engineering", 0L);
         categoryMap.put("Java & Backend Development", 0L);
@@ -112,6 +132,7 @@ public class JobService {
             String experienceLevel,
             Double minimumSalary,
             String skills,
+            String domain,
             int page,
             int size,
             String sortBy,
@@ -124,7 +145,7 @@ public class JobService {
         Pageable pageable = PageRequest.of(page, size, sort);
 
         Specification<Job> spec = JobSpecification.filterJobs(
-                keyword, location, jobType, experienceLevel, minimumSalary, skills
+                keyword, location, jobType, experienceLevel, minimumSalary, skills, domain
         );
 
         Page<Job> jobsPage = jobRepository.findAll(spec, pageable);
@@ -183,6 +204,8 @@ public class JobService {
         existingJob.setSalaryMin(dto.getSalaryMin());
         existingJob.setSalaryMax(dto.getSalaryMax());
         existingJob.setSkills(dto.getSkills());
+        existingJob.setDomain(dto.getDomain());
+        existingJob.setApplyUrl(dto.getApplyUrl());
 
         Job updatedJob = jobRepository.save(existingJob);
         return mapToResponseDto(updatedJob);
@@ -217,6 +240,8 @@ public class JobService {
                 job.getSalaryMax(),
                 job.getSkills(),
                 job.getRecruiterId(),
+                job.getDomain(),
+                job.getApplyUrl(),
                 job.getCreatedAt(),
                 job.getUpdatedAt()
         );
@@ -234,6 +259,8 @@ public class JobService {
         job.setSalaryMin(dto.getSalaryMin());
         job.setSalaryMax(dto.getSalaryMax());
         job.setSkills(dto.getSkills());
+        job.setDomain(dto.getDomain());
+        job.setApplyUrl(dto.getApplyUrl());
         return job;
     }
 }

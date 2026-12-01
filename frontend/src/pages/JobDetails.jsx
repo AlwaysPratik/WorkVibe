@@ -4,7 +4,7 @@ import { jobService, applicationService, savedJobService } from '../services/api
 import { useAuth } from '../context/AuthContext';
 import Loading from '../components/Loading';
 import ApplyJobModal from '../components/ApplyJobModal';
-import { MapPin, Briefcase, IndianRupee, Calendar, Building2, Heart, Send, Users, AlertCircle, CheckCircle2, ShieldCheck, UserCheck } from 'lucide-react';
+import { MapPin, Briefcase, IndianRupee, Calendar, Building2, Heart, Send, Users, AlertCircle, CheckCircle2, ShieldCheck, UserCheck, ExternalLink } from 'lucide-react';
 
 const JobDetails = () => {
   const { id } = useParams();
@@ -119,9 +119,16 @@ const JobDetails = () => {
       <div className="card" style={{ padding: '2.25rem', borderRadius: '20px', marginBottom: '2rem', border: '1px solid var(--border)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '1.5rem' }}>
           <div>
-            <span className="badge badge-jobtype" style={{ marginBottom: '0.75rem' }}>
-              {job.jobType ? job.jobType.replace('_', ' ') : 'FULL TIME'}
-            </span>
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+              <span className="badge badge-jobtype">
+                {job.jobType ? job.jobType.replace('_', ' ') : 'FULL TIME'}
+              </span>
+              {job.domain && (
+                <span className="badge" style={{ background: 'var(--primary-light)', color: 'var(--primary)', textTransform: 'none' }}>
+                  {job.domain}
+                </span>
+              )}
+            </div>
             <h1 style={{ fontSize: '2.25rem', fontWeight: 900, color: '#0f172a', marginBottom: '0.4rem', lineHeight: 1.2 }}>
               {job.title}
             </h1>
@@ -141,13 +148,25 @@ const JobDetails = () => {
               {isSaved ? 'Saved' : 'Save Job'}
             </button>
 
+            {job.applyUrl && (
+              <a
+                href={job.applyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+                style={{ gap: '0.45rem', fontWeight: 800, padding: '0.65rem 1.5rem' }}
+              >
+                <ExternalLink size={18} /> Apply Link
+              </a>
+            )}
+
             {hasApplied ? (
               <button disabled className="btn btn-secondary" style={{ gap: '0.4rem', background: '#dcfce7', color: '#15803d', fontWeight: 800, cursor: 'default' }}>
                 <CheckCircle2 size={18} /> Applied ✓
               </button>
             ) : (
-              <button onClick={handleApplyButtonClick} className="btn btn-primary" style={{ gap: '0.4rem', fontWeight: 800, padding: '0.65rem 1.75rem' }}>
-                <Send size={18} /> Apply Now
+              <button onClick={handleApplyButtonClick} className={job.applyUrl ? 'btn btn-secondary' : 'btn btn-primary'} style={{ gap: '0.4rem', fontWeight: 800, padding: '0.65rem 1.5rem' }}>
+                <Send size={18} /> {job.applyUrl ? 'Quick Apply' : 'Apply Now'}
               </button>
             )}
           </div>

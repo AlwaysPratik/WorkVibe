@@ -2,7 +2,7 @@ import React from 'react';
 import { Filter, RotateCcw, MapPin, Briefcase, UserCheck, IndianRupee, Code } from 'lucide-react';
 
 const JobFilters = ({ filters, onFilterChange, onClearFilters }) => {
-  const locations = ['Bangalore', 'Hyderabad', 'Pune', 'Chennai', 'Delhi', 'Remote'];
+  const locations = ['Bengaluru', 'Hyderabad', 'Pune', 'Chennai', 'Delhi', 'Remote'];
   const jobTypes = [
     { label: 'Full Time', value: 'FULL_TIME' },
     { label: 'Part Time', value: 'PART_TIME' },

@@ -1,5 +1,8 @@
 # 💼 WorkVibe — Full-Stack Job Portal & AI Candidate Recommendation System
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-workvibe--alpha.vercel.app-0d9488?style=for-the-badge&logo=vercel)](https://workvibe-alpha.vercel.app)
+[![Backend API](https://img.shields.io/badge/Backend%20API-up.railway.app-0891b2?style=for-the-badge&logo=railway)](https://jobhub-backend-production-3e294556.up.railway.app)
+
 ![Java](https://img.shields.io/badge/Java-21-orange.svg)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen.svg)
 ![Spring Security](https://img.shields.io/badge/Spring%20Security-JWT-red.svg)
@@ -14,7 +17,7 @@
 - **Developer:** Pratik Raut
 - 🌐 **Live Web Application:** [https://workvibe-alpha.vercel.app](https://workvibe-alpha.vercel.app)
 - ⚙️ **Live Backend REST API:** [https://jobhub-backend-production-3e294556.up.railway.app](https://jobhub-backend-production-3e294556.up.railway.app)
-- 🐙 **GitHub Repository:** [https://github.com/AlwaysPratik/jobhub](https://github.com/AlwaysPratik/jobhub)
+- 🐙 **GitHub Repository:** [https://github.com/AlwaysPratik/WorkVibe](https://github.com/AlwaysPratik/WorkVibe)
 
 Everything in this project connects dynamically to real MySQL database entities via Spring Boot REST APIs — with **zero hardcoded fake jobs, zero fake numbers, and zero fake companies**.
 
@@ -23,7 +26,7 @@ Everything in this project connects dynamically to real MySQL database entities 
 ## 📄 Project Overview
 
 > **WorkVibe — Full-Stack Job Portal & AI Candidate Recommendation System**  
-> **GitHub:** [github.com/AlwaysPratik/jobhub](https://github.com/AlwaysPratik/jobhub)  
+> **GitHub:** [github.com/AlwaysPratik/WorkVibe](https://github.com/AlwaysPratik/WorkVibe)  
 > **Tech Stack:** Java 21, Spring Boot 3, Spring Security (JWT), MySQL 8, React 18, Vite, Axios, REST APIs  
 > **AI & Data Science Tech:** Natural Language Processing (NLP) Skill Tokenization, Jaccard Similarity Algorithm, Multi-Factor Weighted Scoring Engine  
 > - **Engineered** a production-ready full-stack job platform supporting Candidate & Recruiter role workflows with stateless **JWT Authentication** and **BCrypt Password Hashing**.

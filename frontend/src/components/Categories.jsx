@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { jobService } from '../services/api';
-import { Code, Server, Database, TrendingUp, ChevronRight } from 'lucide-react';
+import { Code, Server, Database, TrendingUp, Briefcase } from 'lucide-react';
 
 const DEFAULT_CATEGORIES = [
   { name: 'Software Engineering', count: 0 },
@@ -16,19 +16,30 @@ const Categories = () => {
   const navigate = useNavigate();
 
   const iconMap = {
+    'Software engineering': Code,
     'Software Engineering': Code,
+    'Data & AI': Database,
+    'Data & Database Science': Database,
+    'Cloud, DevOps & security': Server,
+    'DevOps & Cloud': Server,
     'Java & Backend Development': Server,
     'React & Frontend Development': TrendingUp,
-    'Data & Database Science': Database,
-    'DevOps & Cloud': Server
+    'Sales & marketing': TrendingUp,
+    'Product & project management': Briefcase,
   };
 
   const colorMap = {
-    'Software Engineering': { color: '#2563eb', bg: '#eff6ff' },
-    'Java & Backend Development': { color: '#0d9488', bg: '#f0fdf4' },
-    'React & Frontend Development': { color: '#d97706', bg: '#fffbeb' },
-    'Data & Database Science': { color: '#7c3aed', bg: '#f3e8ff' },
-    'DevOps & Cloud': { color: '#2563eb', bg: '#eff6ff' }
+    'Software engineering': { color: '#0d9488', bg: '#f0fdfa' },
+    'Software Engineering': { color: '#0d9488', bg: '#f0fdfa' },
+    'Data & AI': { color: '#0284c7', bg: '#e0f2fe' },
+    'Data & Database Science': { color: '#0284c7', bg: '#e0f2fe' },
+    'Cloud, DevOps & security': { color: '#0f766e', bg: '#ccfbf1' },
+    'DevOps & Cloud': { color: '#0f766e', bg: '#ccfbf1' },
+    'Sales & marketing': { color: '#d97706', bg: '#fffbeb' },
+    'Product & project management': { color: '#0369a1', bg: '#e0f2fe' },
+    'Customer success & operations': { color: '#059669', bg: '#ecfdf5' },
+    'Finance & accounting': { color: '#475569', bg: '#f1f5f9' },
+    'Hardware & core engineering': { color: '#0d9488', bg: '#f0fdfa' }
   };
 
   useEffect(() => {
@@ -63,8 +74,7 @@ const Categories = () => {
         <div className="grid-4">
           {categories.map((cat, idx) => {
             const IconComponent = iconMap[cat.name] || Code;
-            const style = colorMap[cat.name] || { color: '#2563eb', bg: '#eff6ff' };
-            const keyword = cat.name.split(' ')[0];
+            const style = colorMap[cat.name] || { color: '#0d9488', bg: '#f0fdfa' };
 
             return (
               <div
@@ -80,7 +90,7 @@ const Categories = () => {
                   gap: '1.25rem',
                   transition: 'all 0.2s ease'
                 }}
-                onClick={() => navigate(`/jobs?keyword=${keyword}`)}
+                onClick={() => navigate(`/jobs?domain=${encodeURIComponent(cat.name)}`)}
               >
                 <div style={{ width: '48px', height: '48px', background: style.bg, color: style.color, borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <IconComponent size={24} />

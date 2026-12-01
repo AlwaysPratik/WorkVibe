@@ -155,7 +155,7 @@ const Profile = () => {
     <div style={{ maxWidth: '900px', margin: '1.5rem auto' }}>
       
       {/* 1. Role-Tailored Header Profile Banner */}
-      <div className="card" style={{ padding: '2rem', marginBottom: '2rem', background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)', borderTop: `5px solid ${isCandidate ? 'var(--primary)' : '#7c3aed'}` }}>
+      <div className="card" style={{ padding: '2rem', marginBottom: '2rem', background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)', borderTop: `5px solid ${isCandidate ? 'var(--primary)' : '#0284c7'}` }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1.5rem', flexWrap: 'wrap', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
             <div style={{ position: 'relative' }}>
@@ -163,15 +163,15 @@ const Profile = () => {
                 <img
                   src={formData.profilePic}
                   alt="Profile Avatar"
-                  style={{ width: '96px', height: '96px', borderRadius: '50%', objectFit: 'cover', border: `3px solid ${isCandidate ? 'var(--primary)' : '#7c3aed'}`, boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
+                  style={{ width: '96px', height: '96px', borderRadius: '50%', objectFit: 'cover', border: `3px solid ${isCandidate ? 'var(--primary)' : '#0284c7'}`, boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
                 />
               ) : (
-                <div style={{ width: '96px', height: '96px', borderRadius: '50%', background: isCandidate ? 'linear-gradient(135deg, #2563eb, #7c3aed)' : 'linear-gradient(135deg, #7c3aed, #db2777)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem', fontWeight: 800 }}>
+                <div style={{ width: '96px', height: '96px', borderRadius: '50%', background: isCandidate ? 'linear-gradient(135deg, #0d9488, #0284c7)' : 'linear-gradient(135deg, #0891b2, #10b981)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem', fontWeight: 800 }}>
                   {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
                 </div>
               )}
 
-              <label style={{ position: 'absolute', bottom: '0', right: '0', background: isCandidate ? 'var(--primary)' : '#7c3aed', color: '#ffffff', padding: '0.45rem', borderRadius: '50%', cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.2)' }} title="Change Profile Picture">
+              <label style={{ position: 'absolute', bottom: '0', right: '0', background: isCandidate ? 'var(--primary)' : '#0284c7', color: '#ffffff', padding: '0.45rem', borderRadius: '50%', cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.2)' }} title="Change Profile Picture">
                 <Camera size={16} />
                 <input type="file" accept="image/*" onChange={handleImageUpload} style={{ display: 'none' }} />
               </label>
@@ -180,7 +180,7 @@ const Profile = () => {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', marginBottom: '0.2rem' }}>
                 <h1 style={{ fontSize: '1.6rem', fontWeight: 800 }}>{formData.name || user?.name}</h1>
-                <span className="badge" style={{ background: isCandidate ? '#eff6ff' : '#f3e8ff', color: isCandidate ? '#2563eb' : '#7c3aed', fontWeight: 800 }}>
+                <span className="badge" style={{ background: isCandidate ? '#eff6ff' : '#f3e8ff', color: isCandidate ? '#2563eb' : '#0284c7', fontWeight: 800 }}>
                   {user?.role}
                 </span>
 
@@ -195,7 +195,7 @@ const Profile = () => {
                 )}
               </div>
 
-              <p style={{ fontSize: '1rem', fontWeight: 700, color: isCandidate ? 'var(--primary)' : '#7c3aed', marginBottom: '0.4rem' }}>
+              <p style={{ fontSize: '1rem', fontWeight: 700, color: isCandidate ? 'var(--primary)' : '#0284c7', marginBottom: '0.4rem' }}>
                 {formData.designation || (isCandidate ? 'Software Developer' : 'Senior HR / Technical Recruiter')}
               </p>
 
@@ -233,7 +233,7 @@ const Profile = () => {
             </span>
           </div>
           <div style={{ width: '100%', height: '8px', background: '#e2e8f0', borderRadius: '4px', overflow: 'hidden' }}>
-            <div style={{ width: `${profilePercentage}%`, height: '100%', background: profilePercentage === 100 ? '#059669' : 'linear-gradient(90deg, #2563eb, #7c3aed)', transition: 'width 0.3s ease' }}></div>
+            <div style={{ width: `${profilePercentage}%`, height: '100%', background: profilePercentage === 100 ? '#059669' : 'linear-gradient(90deg, #0d9488, #0284c7)', transition: 'width 0.3s ease' }}></div>
           </div>
         </div>
 
@@ -578,7 +578,7 @@ const Profile = () => {
         </div>
 
         {/* Submit Button */}
-        <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: '0.85rem', fontSize: '1rem', background: isCandidate ? 'var(--primary)' : '#7c3aed' }} disabled={loading}>
+        <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: '0.85rem', fontSize: '1rem', background: isCandidate ? 'var(--primary)' : '#0284c7' }} disabled={loading}>
           {loading ? 'Saving Profile Changes...' : (
             <>
               <Save size={18} style={{ marginRight: '0.5rem' }} /> Save {isCandidate ? 'Candidate Profile' : 'Recruiter Company Profile'}

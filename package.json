@@ -1,11 +1,11 @@
 {
-  "name": "jobhub-root",
+  "name": "workvibe-root",
   "version": "1.0.0",
   "private": true,
   "author": "Pratik Raut <pratikraut8000@gmail.com> (Developer)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AlwaysPratik/jobhub.git"
+    "url": "https://github.com/AlwaysPratik/WorkVibe.git"
   },
   "scripts": {
     "build": "cd frontend && npm install && npm run build"

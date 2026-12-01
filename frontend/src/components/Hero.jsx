@@ -17,7 +17,7 @@ const Hero = () => {
 
   return (
     <div style={{
-      background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #1e293b 100%)',
+      background: 'linear-gradient(135deg, #042f2e 0%, #0f172a 55%, #164e63 100%)',
       color: '#ffffff',
       padding: '4.5rem 2rem 5rem',
       borderRadius: '20px',

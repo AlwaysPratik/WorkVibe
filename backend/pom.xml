@@ -11,9 +11,9 @@
 	<groupId>com.jobhub</groupId>
 	<artifactId>jobhub</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>jobhub</name>
-	<description>JobHub - Full-Stack Job Portal and AI Candidate Recommendation System</description>
-	<url>https://github.com/AlwaysPratik/jobhub</url>
+	<name>WorkVibe</name>
+	<description>WorkVibe - Full-Stack Job Portal and AI Candidate Recommendation System</description>
+	<url>https://github.com/AlwaysPratik/WorkVibe</url>
 	<licenses>
 		<license>
 			<name>MIT License</name>
@@ -30,9 +30,9 @@
 		</developer>
 	</developers>
 	<scm>
-		<connection>scm:git:git://github.com/AlwaysPratik/jobhub.git</connection>
-		<developerConnection>scm:git:ssh://github.com/AlwaysPratik/jobhub.git</developerConnection>
-		<url>https://github.com/AlwaysPratik/jobhub</url>
+		<connection>scm:git:git://github.com/AlwaysPratik/WorkVibe.git</connection>
+		<developerConnection>scm:git:ssh://github.com/AlwaysPratik/WorkVibe.git</developerConnection>
+		<url>https://github.com/AlwaysPratik/WorkVibe</url>
 	</scm>
 	<properties>
 		<java.version>21</java.version>

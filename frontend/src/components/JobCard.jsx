@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { MapPin, Briefcase, IndianRupee, Heart, Clock, UserCheck } from 'lucide-react';
+import { MapPin, Briefcase, IndianRupee, Heart, Clock, UserCheck, ExternalLink } from 'lucide-react';
 import { savedJobService } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
@@ -72,7 +72,7 @@ const JobCard = ({ job, isSavedInitial = false, onSaveToggle }) => {
         {/* Header: Company Logo/Initial & Job Title */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem', gap: '0.75rem' }}>
           <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'center' }}>
-            <div style={{ width: '44px', height: '44px', background: 'linear-gradient(135deg, #2563eb, #7c3aed)', color: '#ffffff', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '1.2rem', flexShrink: 0 }}>
+            <div style={{ width: '44px', height: '44px', background: 'linear-gradient(135deg, #0d9488, #0284c7)', color: '#ffffff', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '1.2rem', flexShrink: 0 }}>
               {companyInitial}
             </div>
             <div>
@@ -117,6 +117,12 @@ const JobCard = ({ job, isSavedInitial = false, onSaveToggle }) => {
             <IndianRupee size={15} />
             <span>{formatSalary(job.salaryMin, job.salaryMax)}</span>
           </div>
+
+          {job.domain && (
+            <span className="badge" style={{ background: 'var(--primary-light)', color: 'var(--primary)', fontSize: '0.72rem', textTransform: 'none', fontWeight: 700 }}>
+              {job.domain}
+            </span>
+          )}
         </div>
 
         {/* Required Skills Pills */}
@@ -131,15 +137,28 @@ const JobCard = ({ job, isSavedInitial = false, onSaveToggle }) => {
         )}
       </div>
 
-      {/* Footer: Posted time & View Job button */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.85rem', borderTop: '1px solid var(--border)', marginTop: '0.5rem' }}>
+      {/* Footer: Posted time & View/Apply buttons */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.85rem', borderTop: '1px solid var(--border)', marginTop: '0.5rem', gap: '0.5rem' }}>
         <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
           <Clock size={13} /> {timeAgo(job.createdAt)}
         </span>
 
-        <Link to={`/jobs/${job.id}`} className="btn btn-primary btn-sm" style={{ fontWeight: 700, padding: '0.45rem 1rem' }}>
-          View Job
-        </Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+          {job.applyUrl && (
+            <a
+              href={job.applyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary btn-sm"
+              style={{ fontWeight: 700, padding: '0.45rem 0.85rem', gap: '0.3rem' }}
+            >
+              Apply <ExternalLink size={13} />
+            </a>
+          )}
+          <Link to={`/jobs/${job.id}`} className="btn btn-primary btn-sm" style={{ fontWeight: 700, padding: '0.45rem 1rem' }}>
+            View Job
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -33,6 +33,9 @@ public class JobRequestDto {
     @NotBlank(message = "Required skills must be specified")
     private String skills;
 
+    private String domain;
+    private String applyUrl;
+
     public JobRequestDto() {
     }
 
@@ -106,5 +109,21 @@ public class JobRequestDto {
 
     public void setSkills(String skills) {
         this.skills = skills;
+    }
+
+    public String getDomain() {
+        return domain;
+    }
+
+    public void setDomain(String domain) {
+        this.domain = domain;
+    }
+
+    public String getApplyUrl() {
+        return applyUrl;
+    }
+
+    public void setApplyUrl(String applyUrl) {
+        this.applyUrl = applyUrl;
     }
 }

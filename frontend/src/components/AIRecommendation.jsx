@@ -26,7 +26,7 @@ const AIRecommendation = () => {
 
   return (
     <section style={{
-      background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
+      background: 'linear-gradient(135deg, #042f2e 0%, #0f172a 55%, #164e63 100%)',
       color: '#ffffff',
       padding: '3.5rem 2.5rem',
       borderRadius: '24px',
@@ -80,7 +80,7 @@ const AIRecommendation = () => {
               onClick={fetchRecommendations}
               disabled={loading}
               className="btn btn-primary"
-              style={{ padding: '0.85rem 2.25rem', fontSize: '1rem', fontWeight: 800, borderRadius: '12px', gap: '0.5rem', background: 'linear-gradient(90deg, #2563eb, #7c3aed)' }}
+              style={{ padding: '0.85rem 2.25rem', fontSize: '1rem', fontWeight: 800, borderRadius: '12px', gap: '0.5rem', background: 'linear-gradient(90deg, #0d9488, #0284c7)' }}
             >
               {loading ? <RefreshCw size={18} className="spin" /> : <Sparkles size={18} />}
               {loading ? 'Analyzing Matches...' : 'Find My Matches'}

@@ -45,6 +45,12 @@ public class Job {
     @Column(name = "recruiter_id", nullable = false)
     private Long recruiterId;
 
+    @Column(name = "domain")
+    private String domain;
+
+    @Column(name = "apply_url", length = 1000)
+    private String applyUrl;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
@@ -190,5 +196,21 @@ public class Job {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public String getDomain() {
+        return domain;
+    }
+
+    public void setDomain(String domain) {
+        this.domain = domain;
+    }
+
+    public String getApplyUrl() {
+        return applyUrl;
+    }
+
+    public void setApplyUrl(String applyUrl) {
+        this.applyUrl = applyUrl;
     }
 }

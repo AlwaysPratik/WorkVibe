@@ -40,7 +40,7 @@ const MissionSection = () => {
         </div>
 
         {/* Right Column: Visual Feature Card */}
-        <div className="card" style={{ padding: '2.5rem', borderRadius: '24px', background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)', border: '1px solid #bfdbfe' }}>
+        <div className="card" style={{ padding: '2.5rem', borderRadius: '24px', background: 'linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%)', border: '1px solid #99f6e4' }}>
           <div style={{ width: '56px', height: '56px', background: 'var(--primary)', color: '#ffffff', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem' }}>
             <TrendingUp size={28} />
           </div>

@@ -48,13 +48,14 @@ public class JobController {
             @RequestParam(required = false) String experienceLevel,
             @RequestParam(required = false) Double minimumSalary,
             @RequestParam(required = false) String skills,
+            @RequestParam(required = false) String domain,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(defaultValue = "createdAt") String sortBy,
             @RequestParam(defaultValue = "desc") String sortDir
     ) {
         PageResponse<JobResponseDto> response = jobService.searchJobs(
-                keyword, location, jobType, experienceLevel, minimumSalary, skills, page, size, sortBy, sortDir
+                keyword, location, jobType, experienceLevel, minimumSalary, skills, domain, page, size, sortBy, sortDir
         );
         return ResponseEntity.ok(ApiResponse.success("Jobs retrieved successfully", response));
     }

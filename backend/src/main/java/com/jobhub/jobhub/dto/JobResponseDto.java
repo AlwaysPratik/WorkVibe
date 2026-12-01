@@ -16,13 +16,15 @@ public class JobResponseDto {
     private Double salaryMax;
     private String skills;
     private Long recruiterId;
+    private String domain;
+    private String applyUrl;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
     public JobResponseDto() {
     }
 
-    public JobResponseDto(Long id, String title, String companyName, String description, String location, JobType jobType, String experienceLevel, Double salaryMin, Double salaryMax, String skills, Long recruiterId, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public JobResponseDto(Long id, String title, String companyName, String description, String location, JobType jobType, String experienceLevel, Double salaryMin, Double salaryMax, String skills, Long recruiterId, String domain, String applyUrl, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.title = title;
         this.companyName = companyName;
@@ -34,6 +36,8 @@ public class JobResponseDto {
         this.salaryMax = salaryMax;
         this.skills = skills;
         this.recruiterId = recruiterId;
+        this.domain = domain;
+        this.applyUrl = applyUrl;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
@@ -140,5 +144,21 @@ public class JobResponseDto {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public String getDomain() {
+        return domain;
+    }
+
+    public void setDomain(String domain) {
+        this.domain = domain;
+    }
+
+    public String getApplyUrl() {
+        return applyUrl;
+    }
+
+    public void setApplyUrl(String applyUrl) {
+        this.applyUrl = applyUrl;
     }
 }

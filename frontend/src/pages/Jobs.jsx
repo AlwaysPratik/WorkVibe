@@ -31,9 +31,10 @@ const Jobs = () => {
     experienceLevel: searchParams.get('experienceLevel') || '',
     minimumSalary: searchParams.get('minimumSalary') || '',
     skills: searchParams.get('skills') || '',
+    domain: searchParams.get('domain') || '',
     sort: 'createdAt,desc',
     page: 0,
-    size: 6,
+    size: 9,
   });
 
   const { isAuthenticated, isCandidate } = useAuth();
@@ -55,6 +56,7 @@ const Jobs = () => {
         experienceLevel: filters.experienceLevel || undefined,
         minimumSalary: filters.minimumSalary ? parseFloat(filters.minimumSalary) : undefined,
         skills: filters.skills || undefined,
+        domain: filters.domain || undefined,
         page: filters.page,
         size: filters.size,
         sortBy,
@@ -98,9 +100,10 @@ const Jobs = () => {
       experienceLevel: '',
       minimumSalary: '',
       skills: '',
+      domain: '',
       sort: 'createdAt,desc',
       page: 0,
-      size: 6,
+      size: 9,
     });
     setSearchParams({});
   };
@@ -115,7 +118,7 @@ const Jobs = () => {
       
       {/* 1. Hero Search Section */}
       <div style={{
-        background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
+        background: 'linear-gradient(135deg, #042f2e 0%, #0f172a 55%, #164e63 100%)',
         color: '#ffffff',
         padding: '3rem 1.5rem 3.5rem',
         borderRadius: '20px',
